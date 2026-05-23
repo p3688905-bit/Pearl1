@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>買櫝還珠思辨小學堂 - 移動端 UI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FBF9F3',
+                            100: '#F3EAD3',
+                            200: '#E7D4AA',
+                            300: '#D7BC82',
+                        },
+                        mint: {
+                            100: '#EBF6F2',
+                            200: '#CCEBE0',
+                            500: '#52B292',
+                            600: '#3D997C',
+                            700: '#2A7D63',
+                        },
+                        coral: {
+                            100: '#FFF0EA',
+                            200: '#FFDFD3',
+                            500: '#E76F51',
+                            600: '#D1583B',
+                        },
+                        amberGold: {
+                            100: '#FFFCEB',
+                            200: '#FFF3C4',
+                            500: '#F4A261',
+                        }
+                    },
+                    borderRadius: {
+                        'xl-cute': '1.25rem',
+                        '2xl-cute': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', 'Kosugi Maru', sans-serif;
+            background-color: #F4EFE6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 滾動條美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FBF9F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CCEBE0;
+            border-radius: 10px;
+        }
+
+        /* 可愛澎澎陰影效果 */
+        .bubble-shadow {
+            box-shadow: 0 8px 0px 0px #D3C19C;
+        }
+        .btn-bubble {
+            box-shadow: 0 4px 0px 0px rgba(0,0,0,0.1);
+            transition: all 0.1s ease;
+        }
+        .btn-bubble:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0px 0px rgba(0,0,0,0.1);
+        }
+        
+        /* 雲朵漂浮動畫 */
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-6px) translateX(4px); }
+            100% { transform: translateY(0px) translateX(0px); }
+        }
+        .floating-cloud {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- 手機模擬容器 -->
+    <div class="relative w-full max-w-md h-[844px] sm:h-[812px] bg-cream-50 sm:rounded-[40px] shadow-2xl overflow-hidden border-8 border-amber-950/20 flex flex-col">
+        
+        <!-- 模擬頂部狀態列 -->
+        <div class="px-6 pt-3 pb-2 flex justify-between items-center text-xs text-amber-955/40 select-none">
+            <span class="font-bold">14:00 📦 ➔ 🦪</span>
+            <div class="flex items-center space-x-1.5">
+                <span>法家批判學 5G</span>
+                <span>100%🔋</span>
+            </div>
+        </div>
+
+        <!-- 頂部導航標題 -->
+        <header class="px-5 py-3 bg-cream-100 border-b-2 border-cream-200 flex items-center justify-between relative">
+            <div class="flex items-center space-x-2">
+                <!-- 可愛珠寶盒 Logo -->
+                <div class="w-10 h-10 bg-coral-500 rounded-full flex items-center justify-center text-white text-xl shadow-inner font-black">
+                    📦
+                </div>
+                <div>
+                    <h1 class="text-base font-black text-amber-950 tracking-wide">買櫝還珠思辨小學堂</h1>
+                    <p class="text-[10px] text-amber-900/70 font-bold flex items-center">
+                        <span class="inline-block w-2 h-2 rounded-full bg-coral-500 mr-1 animate-pulse"></span>
+                        當前單元：韓非子·外儲說左上
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 可愛問號按鈕 -->
+            <button onclick="toggleHelpModal(true)" class="w-9 h-9 bg-coral-100 hover:bg-coral-200 border-2 border-coral-500/20 text-coral-600 rounded-full flex items-center justify-center font-bold text-lg btn-bubble">
+                ？
+            </button>
+            
+            <!-- 漂浮背景小雲朵 -->
+            <div class="absolute right-16 top-1 floating-cloud opacity-25 pointer-events-none">
+                <svg class="w-8 h-5 text-mint-500 fill-current" viewBox="0 0 24 16"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            </div>
+        </header>
+
+        <!-- 主要內容滾動區 -->
+        <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-20 relative">
+            
+            <!-- ================= TAB 1: 結構樹 ================= -->
+            <div id="page-structure" class="space-y-4 page-content">
+                <div class="bg-coral-100 rounded-2xl-cute p-4 border-2 border-coral-200 relative overflow-hidden">
+                    <span class="text-[10px] bg-coral-500 text-white font-bold px-2 py-0.5 rounded-full">思辨導讀</span>
+                    <h2 class="text-base font-black text-amber-950 mt-2">形式與本質的「傳播悖論」 🔍</h2>
+                    <p class="text-xs text-amber-900/80 mt-1 leading-relaxed">日常中我們笑鄭人傻，但韓非子卻是用它來警告國君：別被臣子好聽的「修飾言辭」迷惑，卻丟棄了真正能治國的「實用政策」！點擊展開看邏輯架構：</p>
+                </div>
+
+                <!-- 邏輯結構樹 -->
+                <div class="space-y-3 relative pl-3 border-l-2 border-dashed border-coral-500/30">
+                    
+                    <!-- 核心論點 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-coral-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-topic')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-amber-950/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-coral-600 bg-coral-100 px-2 py-0.5 rounded">🎯 核心論點</span>
+                                <span id="card-topic-icon" class="text-xs text-amber-955/40">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-amber-950 mt-1.5">重質不重文：實用價值應高於華麗修飾</p>
+                            <div id="card-topic-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-amber-955/10 text-xs text-amber-900/80 leading-relaxed">
+                                韓非子主張「名實相符」，政策、制度與言論的價值在於「實際功效（實）」，而不是表面包裝的多麼動聽或美麗（文）。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 前提一：手段與目的 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-amberGold-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-premise1')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-amber-955/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-amber-850 bg-amberGold-100 px-2 py-0.5 rounded">💡 前提一：手段與目的分明</span>
+                                <span id="card-premise1-icon" class="text-xs text-amber-955/40">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-amber-950 mt-1.5">盒子是承載手段，珍珠才是核心目的</p>
+                            <div id="card-premise1-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-amber-955/10 text-xs text-amber-900/80 leading-relaxed">
+                                櫝（盒子）是為了儲存和保護珍珠而存在的工具；珍珠才是交易真正的核心價值。當工具的吸引力蓋過本體，邏輯便發生了「手段與目的篡位」的滑稽錯誤。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 前提二：注意力轉移 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-amberGold-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-premise2')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-amber-955/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-amber-850 bg-amberGold-100 px-2 py-0.5 rounded">💡 前提二：過度裝飾的遮蔽</span>
+                                <span id="card-premise2-icon" class="text-xs text-amber-955/40">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-amber-950 mt-1.5">外在裝飾過盛，會阻礙對實質的理性判斷</p>
+                            <div id="card-premise2-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-amber-955/10 text-xs text-amber-900/80 leading-relaxed">
+                                楚人薰以桂椒、飾以翡翠，將盒子做得無比精緻。這種極致的裝飾造成了「認知超載」，嚴重轉移了買家（鄭人）的注意力，使其理性被感官刺激淹沒。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 論據：學者的巧言與國君的愚昧 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-mint-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-evidence')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-amber-955/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-mint-700 bg-mint-100 px-2 py-0.5 rounded">📜 政治實證：以文亂實</span>
+                                <span id="card-evidence-icon" class="text-xs text-amber-955/40">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-amber-950 mt-1.5">君主好華麗之說，而忘治國之實效</p>
+                            <div id="card-evidence-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-amber-955/10 text-xs text-amber-900/80 leading-relaxed">
+                                當時遊說之士（如儒、墨學派）滿口仁義禮智，言辭動聽無比（精美的櫝）。國君只顧欣賞這些漂亮的學說、文字，卻忘記要實行能富國強兵的具體律法（珍珠），這正是政治上的「買櫝還珠」。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 結論：言聽觀實 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-red-400 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-conclusion')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-amber-955/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded">🏁 結論：排斥無用虛美</span>
+                                <span id="card-conclusion-icon" class="text-xs text-amber-955/40">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-amber-950 mt-1.5">聽言看效果，戳破一切話術外包裝</p>
+                            <div id="card-conclusion-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-amber-955/10 text-xs text-amber-900/80 leading-relaxed">
+                                韓非子認為，治國聽政必須像商人「只看重珍珠本身」一樣，直接刺穿一切精美、虛無的哲學辯說話術，只檢驗這項政策能否給國家帶來秩序、法紀與富強。
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- ================= TAB 2: 思辨核心 ================= -->
+            <div id="page-core" class="hidden space-y-4 page-content">
+                
+                <!-- 價值與注意力偏離流程圖 -->
+                <div class="bg-amberGold-100 p-4 rounded-2xl-cute border-2 border-amberGold-200">
+                    <h3 class="text-xs font-bold text-amber-800 tracking-wider text-center uppercase mb-3.5">🎯 「買櫝還珠」傳播偏差模型</h3>
+                    
+                    <div class="flex flex-col items-center space-y-2">
+                        <!-- 第一步 -->
+                        <div class="bg-white border-2 border-amber-950/10 px-4 py-2 rounded-xl-cute text-center max-w-[260px] w-full">
+                            <span class="text-[9px] text-coral-500 font-bold block">1. 價值主體（珍珠）</span>
+                            <span class="text-xs font-black text-amber-950">治國具體成效 / 核心法規</span>
+                        </div>
+                        
+                        <!-- 箭頭 -->
+                        <svg class="w-4 h-4 text-coral-500 fill-current" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+
+                        <!-- 第二步 -->
+                        <div class="bg-white border-2 border-amber-950/10 px-4 py-2 rounded-xl-cute text-center max-w-[260px] w-full">
+                            <span class="text-[9px] text-amber-500 font-bold block">2. 極度裝飾（木蘭之櫝）</span>
+                            <span class="text-xs font-black text-amber-950">修辭、美德口號、繁複的言論話術</span>
+                        </div>
+
+                        <!-- 箭頭 -->
+                        <svg class="w-4 h-4 text-coral-500 fill-current" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+
+                        <!-- 第三步 -->
+                        <div class="bg-white border-2 border-amber-950/10 px-4 py-2.5 rounded-xl-cute text-center max-w-[260px] w-full">
+                            <span class="text-[9px] text-mint-600 font-bold block">3. 認知接收與偏差</span>
+                            <div class="flex justify-around text-[10px] font-black mt-1 text-red-600">
+                                <span>欣賞美麗的外包裝 😍</span>
+                                <span class="bg-red-100 px-1 rounded">忘卻了珍珠價值 ❗</span>
+                            </div>
+                        </div>
+
+                        <!-- 箭頭 -->
+                        <svg class="w-4 h-4 text-coral-500 fill-current" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+
+                        <!-- 結論 -->
+                        <div class="bg-coral-500 text-white px-4 py-2 rounded-xl-cute text-center max-w-[260px] w-full shadow-sm">
+                            <span class="text-[9px] text-coral-100 font-bold block">4. 韓非子的診斷</span>
+                            <span class="text-xs font-black">「此善賣櫝，未可謂善鬻珠」</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 經典古文互動閱讀器 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-amber-950/10 p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[10px] bg-mint-100 text-mint-700 font-bold px-2 py-0.5 rounded">📜 《韓非子·外儲說左上》</span>
+                        <span class="text-[10px] text-amber-900/50 font-bold">💡 點擊虛線字看白話思辨</span>
+                    </div>
+
+                    <!-- 古文原文 -->
+                    <div class="text-amber-950 text-sm leading-8 font-serif tracking-wide text-justify">
+                        楚人有賣其珠於鄭者，為木蘭之
+                        <span onclick="showTranslation('櫝', '精緻的木盒。在此代表一切華而不實、掩蓋真理與實效的精美包裝與外在修辭。')" class="underline decoration-wavy decoration-mint-500 font-black cursor-pointer text-mint-700 bg-mint-100/35 px-1 rounded hover:bg-mint-100/60">櫝</span>
+                        ，薰以桂椒，綴以珠玉，飾以玫瑰，輯以羽翠。鄭人買其櫝而
+                        <span onclick="showTranslation('還其珠', '把最重要的珍珠退給賣家。比喻在政治決策或生活中，因為過度包裝而「丟失了真正有價值的主體物」。')" class="underline decoration-wavy decoration-amberGold-500 font-black cursor-pointer text-amber-800 bg-amberGold-100/35 px-1 rounded hover:bg-amberGold-100/60">還其珠</span>
+                        。此可謂善賣櫝矣，未可謂善鬻珠也。<br>今世之學者，皆
+                        <span onclick="showTranslation('好其辯說', '過度喜好、迷戀那些動聽優美的哲學演講與學說。學者們只顧著用文字裝飾理論，反而搞亂了治國富強的客觀法度。')" class="underline decoration-wavy decoration-coral-500 font-black cursor-pointer text-coral-600 bg-coral-100/35 px-1 rounded hover:bg-coral-200">好其辯說</span>
+                        ，以文亂實，人主釋有用之法，而聽無用之說，此買櫝還珠之類也。
+                    </div>
+
+                    <!-- 互動翻譯解說面板 -->
+                    <div id="translation-card" class="hidden mt-4 p-3 bg-cream-100 border-2 border-dashed border-mint-500/30 rounded-xl-cute transition-all">
+                        <div class="flex justify-between items-center mb-1">
+                            <span id="trans-word" class="text-xs font-black text-mint-700">字詞：</span>
+                            <button onclick="closeTranslation()" class="text-xs text-amber-955/40 hover:text-amber-950">關閉 ✕</button>
+                        </div>
+                        <p id="trans-text" class="text-xs text-amber-900/80 leading-relaxed font-bold">載入中...</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ================= TAB 3: 思辨工具 ================= -->
+            <div id="page-tools" class="hidden space-y-4 page-content">
+                
+                <!-- 邏輯謬誤檢測機 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-amber-950/10 p-4 shadow-sm">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="text-xl">🤖</span>
+                        <h3 class="text-sm font-black text-amber-950">生活中的「買櫝還珠」謬誤檢測</h3>
+                    </div>
+                    <p class="text-xs text-amber-900/60 mb-3">我們在日常生活或接收資訊時，也常犯買櫝還珠的邏輯錯誤嗎？點擊診斷：</p>
+                    
+                    <!-- 謬誤選項 -->
+                    <div class="space-y-2">
+                        <button onclick="detectFallacy(1)" class="w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-mint-100/50 border border-amber-955/10 rounded-lg font-bold text-amber-955 flex justify-between items-center transition-all">
+                            <span>💬 「這台吹風機的代言人超帥、外殼是漸層粉紅色，肯定超好用！」</span>
+                            <span class="text-amber-900/50">分析 ➔</span>
+                        </button>
+                        <button onclick="detectFallacy(2)" class="w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-mint-100/50 border border-amber-955/10 rounded-lg font-bold text-amber-955 flex justify-between items-center transition-all">
+                            <span>💬 「這家新創公司的辦公室有無邊際泳池跟免費星巴克，實力一定極強！」</span>
+                            <span class="text-amber-900/50">分析 ➔</span>
+                        </button>
+                        <button onclick="detectFallacy(3)" class="w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-mint-100/50 border border-amber-955/10 rounded-lg font-bold text-amber-955 flex justify-between items-center transition-all">
+                            <span>💬 「這個政策的口號取得太令人感動了，它一定是對人民最好的方案！」</span>
+                            <span class="text-amber-900/50">分析 ➔</span>
+                        </button>
+                    </div>
+
+                    <!-- 謬誤分析面板 -->
+                    <div id="fallacy-result" class="hidden mt-4 p-3.5 bg-mint-100 rounded-xl-cute border-2 border-mint-500/20">
+                        <h4 id="fallacy-title" class="text-xs font-black text-mint-700">檢測結果：</h4>
+                        <p id="fallacy-desc" class="text-xs text-amber-900/80 mt-1.5 leading-relaxed font-bold">說明...</p>
+                    </div>
+                </div>
+
+                <!-- 互動思辨挑戰賽 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-amber-950/10 p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">🏆</span>
+                            <h3 class="text-sm font-black text-amber-950">法家思辨挑戰賽</h3>
+                        </div>
+                        <span class="text-[10px] bg-amberGold-200 text-amber-800 font-extrabold px-1.5 py-0.5 rounded-full">+15 積分</span>
+                    </div>
+                    
+                    <p class="text-xs font-bold text-amber-900 mb-3">【思辨題】韓非子在提出「買櫝還珠」的政治批判時，他認為「櫝（盒子）」和「珠（珍珠）」在國家治理中，分別最可能暗指什麼？</p>
+                    
+                    <!-- 選項 -->
+                    <div class="space-y-2">
+                        <button onclick="answerQuiz(this, false)" class="quiz-option w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-cream-200/50 border border-amber-955/10 rounded-lg font-bold text-amber-955 transition-all">
+                            A) 櫝代表國家的軍事實力，珠代表朝廷的財富。
+                        </button>
+                        <button onclick="answerQuiz(this, true)" class="quiz-option w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-cream-200/50 border border-amber-955/10 rounded-lg font-bold text-amber-955 transition-all">
+                            B) 櫝代表空洞好聽、重在修辭的文學與政治辯說（儒家、墨家等）；珠代表能富國強兵、實實在在的具體法度規章（法治）。
+                        </button>
+                        <button onclick="answerQuiz(this, false)" class="quiz-option w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-cream-200/50 border border-amber-955/10 rounded-lg font-bold text-amber-955 transition-all">
+                            C) 櫝代表國君的皇位繼承，珠代表庶民百姓的幸福生活。
+                        </button>
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden mt-3 text-xs font-bold text-center"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ================= TAB 4: 我的筆記 ================= -->
+            <div id="page-notes" class="hidden space-y-4 page-content">
+                
+                <!-- 筆記編輯器 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-amber-950/10 p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">✍️</span>
+                            <h3 class="text-sm font-black text-amber-950">法家名實博弈筆記</h3>
+                        </div>
+                        <span class="text-[10px] text-amber-900/40">自動存檔</span>
+                    </div>
+
+                    <!-- 筆記可愛印章 -->
+                    <div class="flex space-x-2 mb-3">
+                        <span class="text-xs text-amber-900/60 self-center font-bold">蓋上印章:</span>
+                        <button onclick="addStamp('🧠 實用主義')" class="bg-mint-100 hover:bg-mint-200 text-mint-800 text-xs px-2.5 py-1 rounded-full font-bold btn-bubble">🧠 實用主義</button>
+                        <button onclick="addStamp('🛡️ 警惕包裝')" class="bg-coral-100 hover:bg-coral-200 text-coral-700 text-xs px-2.5 py-1 rounded-full font-bold btn-bubble">🛡️ 警惕包裝</button>
+                    </div>
+
+                    <textarea id="note-input" rows="4" class="w-full p-3 bg-cream-100 border-2 border-dashed border-amber-955/20 rounded-xl-cute text-xs text-amber-955 focus:outline-none focus:border-coral-500 font-bold" placeholder="在此寫下您對「外在美化與核心實質」在現代社會、資訊洪流中的思考與收穫吧..."></textarea>
+                    
+                    <button onclick="saveNote()" class="mt-3 w-full py-2.5 bg-coral-500 hover:bg-coral-600 text-white font-black text-xs rounded-xl-cute btn-bubble">
+                        存入法家竹簡 💾
+                    </button>
+                </div>
+
+                <!-- 已存筆記列表 -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-black text-amber-900/80 px-1">🗂 思辨竹簡存檔</h3>
+                    <div id="notes-list" class="space-y-2">
+                        <!-- 系統預設經典筆記 -->
+                        <div class="bg-amberGold-100 p-3.5 rounded-xl-cute border border-amberGold-200 relative overflow-hidden">
+                            <div class="absolute right-2 top-2 text-[10px] bg-amberGold-200 text-amber-900 px-1.5 py-0.5 rounded-full font-black">🧠 實用主義</div>
+                            <p class="text-xs text-amber-955 font-bold leading-relaxed mt-2">
+                                韓非子的「買櫝還珠」放到今天簡直是演算法與眼球經濟的終極預言。我們天天被精美的簡報、網紅的人設、短影音浮誇的特效與剪輯（櫝）吸引，卻主動歸還了真正需要的學術深度、真知灼見與解決方案（珠）。政治上，我們是否也常因為一個好聽的口號（櫝）就投下選票，卻沒去檢驗政策本身的可行性（珠）？這個兩千年前的警告，今天聽起來依然震耳欲聾。
+                            </p>
+                            <span class="block text-[10px] text-amber-900/40 mt-2">導師推薦筆記庫</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- 幫助說明彈窗 -->
+        <div id="help-modal" class="hidden absolute inset-0 bg-amber-955/40 backdrop-blur-sm z-30 flex justify-center items-center p-6">
+            <div class="bg-white w-full max-w-xs rounded-3xl-cute border-4 border-coral-200 p-5 shadow-2xl relative">
+                <button onclick="toggleHelpModal(false)" class="absolute right-4 top-4 w-7 h-7 bg-cream-100 text-amber-955 rounded-full font-bold text-xs flex items-center justify-center border hover:bg-cream-200">✕</button>
+                
+                <div class="text-center space-y-3 mt-2">
+                    <span class="text-4xl">📦✨</span>
+                    <h3 class="text-base font-black text-amber-950">買櫝還珠思辨指南</h3>
+                    <p class="text-xs text-amber-800/80 leading-relaxed font-bold">
+                        歡迎來到法家實用批判課！我們將透過這堂課，剖析歷史中最常被混淆的「手段與目的、外表與本質」：
+                    </p>
+                    <ul class="text-left text-xs text-amber-800/80 space-y-1.5 list-disc list-inside font-bold bg-cream-100 p-3 rounded-xl-cute border border-cream-200">
+                        <li>在「結構樹」中釐清手段與目的的上下位關係</li>
+                        <li>點擊「設驗原文」看韓非子對「以文亂實」的擔憂</li>
+                        <li>用「邏輯謬誤」檢測生活中各式包裝話術</li>
+                        <li>在挑戰賽中檢驗你的「防話術」免疫力</li>
+                    </ul>
+                    <button onclick="toggleHelpModal(false)" class="w-full py-2 bg-coral-500 hover:bg-coral-600 text-white font-black text-xs rounded-xl-cute btn-bubble">
+                        開啟智慧探索！
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 自訂 Toast 提示框 -->
+        <div id="custom-toast" class="hidden absolute top-16 left-1/2 transform -translate-x-1/2 bg-amber-955/90 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg z-50 flex items-center space-x-1">
+            <span id="toast-icon">✨</span>
+            <span id="toast-msg">已儲存！</span>
+        </div>
+
+        <!-- 手機版底部導航列 -->
+        <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t-2 border-cream-200 py-2.5 px-4 flex justify-around items-center z-20">
+            <!-- Tab 1: 結構 -->
+            <button onclick="switchTab('structure')" id="nav-structure" class="nav-btn flex flex-col items-center space-y-0.5 text-coral-500 font-black">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
+                <span class="text-[10px]">價值結構</span>
+            </button>
+
+            <!-- Tab 2: 核心 -->
+            <button onclick="switchTab('core')" id="nav-core" class="nav-btn flex flex-col items-center space-y-0.5 text-amber-955/40 font-bold hover:text-coral-500">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.1-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.35-.75-2-1zM3 18.5V7c1.1-.35 2.3-.5 3.5-.5 1.35 0 2.8.25 4 .75v11.5c-1.2-.5-2.65-.75-4-.75-1.2 0-2.4.15-3.5.5zm18 0c-1.1-.35-2.3-.5-3.5-.5-1.35 0-2.8.25-4 .75V7.25c1.2-.5 2.65-.75 4-.75 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+                <span class="text-[10px]">裝飾與實質</span>
+            </button>
+
+            <!-- Tab 3: 工具 -->
+            <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn flex flex-col items-center space-y-0.5 text-amber-955/40 font-bold hover:text-coral-500">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                <span class="text-[10px]">邏輯謬誤</span>
+            </button>
+
+            <!-- Tab 4: 筆記 -->
+            <button onclick="switchTab('notes')" id="nav-notes" class="nav-btn flex flex-col items-center space-y-0.5 text-amber-955/40 font-bold hover:text-coral-500">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                <span class="text-[10px]">思辨筆記</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- 邏輯腳本處理 -->
+    <script>
+        // 1. Tab 切換功能
+        function switchTab(tabId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(`page-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-coral-500', 'font-black');
+                btn.classList.add('text-amber-955/40', 'font-bold');
+            });
+            
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            activeNav.classList.remove('text-amber-955/40', 'font-bold');
+            activeNav.classList.add('text-coral-500', 'font-black');
+        }
+
+        // 2. 卡片摺疊面板
+        function toggleCard(cardId) {
+            const detail = document.getElementById(`${cardId}-detail`);
+            const icon = document.getElementById(`${cardId}-icon`);
+            if (detail.classList.contains('hidden')) {
+                detail.classList.remove('hidden');
+                icon.innerText = '收起 ▴';
+            } else {
+                detail.classList.add('hidden');
+                icon.innerText = '展開 ▾';
+            }
+        }
+
+        // 3. 古文解說卡片
+        function showTranslation(word, text) {
+            const card = document.getElementById('translation-card');
+            const transWord = document.getElementById('trans-word');
+            const transText = document.getElementById('trans-text');
+            
+            transWord.innerText = `💡 剖析：【${word}】`;
+            transText.innerText = text;
+            card.classList.remove('hidden');
+        }
+
+        function closeTranslation() {
+            document.getElementById('translation-card').classList.add('hidden');
+        }
+
+        // 4. 邏輯謬誤檢測機
+        function detectFallacy(type) {
+            const resultBox = document.getElementById('fallacy-result');
+            const title = document.getElementById('fallacy-title');
+            const desc = document.getElementById('fallacy-desc');
+
+            resultBox.classList.remove('hidden');
+
+            if (type === 1) {
+                title.innerText = '🤖 檢測結果：訴諸外表 / 裝飾謬誤 (Style over Substance)';
+                desc.innerText = '這犯了常見的「買櫝還珠謬誤」。吹風機的核心任務在於風量、護髮與溫控（珍珠），外殼設計與代言人（櫝）只是包裝與行銷手段。如果只因為行銷手段精美就斷定其主要功能極佳，這在邏輯上是不具有因果關係的認知偏差。';
+            } else if (type === 2) {
+                title.innerText = '🤖 檢測結果：錯置焦點與因果倒置 (Wrongly Placed Focus)';
+                desc.innerText = '一個公司的實力來源於核心技術、財務健全與市場競爭力（珍珠），辦公室的免費福利設施（櫝）只是在核心強大後用來吸引人才的輔助工具。將手段（福利福利）與目的（核心能力）混為一談，就落入了買櫝還珠的邏輯陷阱。';
+            } else if (type === 3) {
+                title.innerText = '🤖 檢測結果：情感遮蔽與修辭謬誤 (Rhetorical Fallacy / Appeal to Emotion)';
+                desc.innerText = '這是韓非子最痛恨的政治謬誤！政策的文字包裝聽起來十分感人、催淚（櫝），但它是否能實際解決財政赤字或提升民生（珍珠）才是重點。在邏輯思辨中，必須將「情感性修辭（文）」與「實質效果（實）」分開檢驗。';
+            }
+        }
+
+        // 5. 互動小挑戰
+        let quizAnswered = false;
+        function answerQuiz(btn, isCorrect) {
+            if (quizAnswered) return;
+
+            const feedback = document.getElementById('quiz-feedback');
+            
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.add('opacity-50');
+            });
+            btn.classList.remove('opacity-50');
+
+            if (isCorrect) {
+                btn.classList.remove('bg-cream-100');
+                btn.classList.add('bg-mint-200', 'border-mint-500');
+                feedback.innerHTML = '🎉 邏輯分析完全正確！<br><span class="text-[11px] font-normal text-amber-900/80">韓非子一針見血地指出：當時的遊說之士（儒、墨）善於撰寫非常精美、動聽、充滿道德感召力的學說與理論（櫝），而缺乏實效。國君只懂得欣賞文字之美（買櫝），卻丟棄了切實推行法度規章的決心（還珠）。這正是法家實用主義的精髓所在！</span>';
+                feedback.className = 'mt-3 text-xs font-bold text-mint-750 block';
+                showToast('✨ 挑戰成功！獲得 15 積分！');
+            } else {
+                btn.classList.remove('bg-cream-100');
+                btn.classList.add('bg-coral-200', 'border-coral-500');
+                feedback.innerHTML = '❌ 可惜選錯囉！再思考一下！<br><span class="text-[11px] font-normal text-amber-900/80">提示：身為法家集大成者，韓非子所有的寓言都指向「法治、實用性與富國強兵」與「虛浮空洞學說（文學性政治修辭）」之間的博弈。</span>';
+                feedback.className = 'mt-3 text-xs font-bold text-coral-600 block';
+                showToast('😢 答錯了，請再想想！');
+            }
+            quizAnswered = true;
+        }
+
+        // 6. 蓋上筆記印章
+        function addStamp(stampText) {
+            const input = document.getElementById('note-input');
+            input.value = `[${stampText}] ` + input.value;
+            input.focus();
+            showToast(`已貼上「${stampText}」標籤！`);
+        }
+
+        // 7. 儲存筆記
+        function saveNote() {
+            const input = document.getElementById('note-input');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('❌ 請寫一點內容再存檔喔！');
+                return;
+            }
+
+            const notesList = document.getElementById('notes-list');
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const bgClasses = ['bg-mint-100/60', 'bg-coral-100/60', 'bg-amberGold-100'];
+            const randomBg = bgClasses[Math.floor(Math.random() * bgClasses.length)];
+
+            const noteNode = document.createElement('div');
+            noteNode.className = `${randomBg} p-3.5 rounded-xl-cute border border-amber-955/10 relative overflow-hidden transition-all duration-300`;
+            noteNode.innerHTML = `
+                <p class="text-xs text-amber-955 font-bold leading-relaxed">${text}</p>
+                <span class="block text-[10px] text-amber-900/40 mt-2">創建於 ${timeStr}</span>
+            `;
+
+            notesList.insertBefore(noteNode, notesList.firstChild);
+            input.value = '';
+            showToast('💾 筆記已寫入竹簡！');
+        }
+
+        // 8. 幫助視窗開關
+        function toggleHelpModal(show) {
+            const modal = document.getElementById('help-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // 9. 自訂彈窗提示 (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('custom-toast');
+            const msgSpan = document.getElementById('toast-msg');
+            msgSpan.innerText = message;
+            
+            toast.classList.remove('hidden');
+            toast.style.opacity = '1';
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
